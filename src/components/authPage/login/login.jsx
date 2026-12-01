@@ -21,11 +21,6 @@ export const Login = (props) => {
     }
   }, []);
 
-  // useEffect(() => {
-  //   toast.success("This is success")
-  //   toast.error("This is error")
-  //   toast.warning("This is warning")
-  // })
 
   const handleSubmit = async (e) => {
     e.preventDefault();

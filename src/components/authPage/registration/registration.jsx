@@ -8,7 +8,7 @@ import {userRegister} from "../../../service/user.service";
 export const Registration = (props) => {
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
-  const confirmaPasswordRef = useRef(null);
+  const confirmPasswordRef = useRef(null);
 
   const [errors, setErrors] = useState({
     email: [],
@@ -27,7 +27,7 @@ export const Registration = (props) => {
 
     const email = emailRef.current.value.trim();
     const password = passwordRef.current.value;
-    const confirmaPassword = confirmaPasswordRef.current.value;
+    const confirmPassword = confirmPasswordRef.current.value;
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email) {
@@ -40,10 +40,10 @@ export const Registration = (props) => {
     } else if (password.length < 6) {
       currentErrors.password.push("Password must be at least 6 characters");
     }
-    if (!confirmaPassword) {
+    if (!confirmPassword) {
       currentErrors.currentPassword.push("Confirm password should be added");
     }
-    if (confirmaPassword && password && confirmaPassword !== password) {
+    if (confirmPassword && password && confirmPassword !== password) {
       currentErrors.currentPassword.push("Password does not match");
     }
 
@@ -59,7 +59,7 @@ export const Registration = (props) => {
       setErrors({email: [], password: [], currentPassword: []});
       emailRef.current.value = "";
       passwordRef.current.value = "";
-      confirmaPasswordRef.current.value = "";
+      confirmPasswordRef.current.value = "";
 
       toast.success("Registration successful!");
     } catch (err) {
@@ -91,7 +91,7 @@ export const Registration = (props) => {
           {errors.password.map((error, index) => (
             <p key={index}>{error}</p>
           ))}
-          <Password placeholder="Confirm Password" name="confirmPassword" isRegistration={true} passwordRef={confirmaPasswordRef} />
+          <Password placeholder="Confirm Password" name="confirmPassword" isRegistration={true} passwordRef={confirmPasswordRef} />
           {errors.currentPassword.map((error, index) => (
             <p key={index}>{error}</p>
           ))}
